@@ -1,0 +1,11 @@
+{
+  "expect": {
+    "67": "This line has a typo that you will fix with the change key.",
+    "81": "There is text missing from this line.",
+    "82": "There is text missing from this line.",
+    "87": "This sentence is not yet complete.",
+    "88": "This sentence is not yet complete.",
+    "128": "This line has a typo from a doubled letter.",
+    "139": "Change a word here, then press a to restore this exact line."
+  }
+}

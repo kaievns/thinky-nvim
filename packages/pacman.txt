@@ -1,0 +1,25 @@
+# Core (almost certainly present via the thinky base — --needed makes this free)
+neovim
+git
+gcc
+
+# CLI deps for the nvim setup (picker/grep/git/treesitter)
+ripgrep
+fd
+fzf
+lazygit
+tree-sitter-cli
+
+# LSP servers + formatters/linters — pacman, not mason: one package manager,
+# same source-of-truth convention as the thinky repo (pacman -Qqen picks
+# these up at the next list regen there).
+lua-language-server
+stylua
+bash-language-server
+shellcheck
+shfmt
+pyright
+gopls
+rust-analyzer
+yaml-language-server
+marksman

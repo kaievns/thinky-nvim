@@ -1,0 +1,258 @@
+# The Nuclear Option Tutorial
+
+This teaches **your** keymap — nuclear-option.nvim, not stock vim. The keys are
+remapped by PHYSICAL position and kanata translates Halmak for you, so a key is
+named here by the QWERTY letter on its cap (what your finger knows), and the cell
+it sits in on the grid. Left hand = actions, right hand = navigation.
+
+Do the exercises — reading alone will not build the muscle memory.
+
+To scroll: press `k`{normal} (the inverted-T "down", you will learn it in a second)
+until Lesson 0 fills the screen.
+
+# Lesson 0: HOW THIS TUTORIAL WORKS
+
+Things you need to know first:
+
+- **Escape is a tap of Caps** (kanata gives you that system-wide). Any time you
+  are unsure what mode you are in, tap Caps and you are back in Normal mode.
+- Nothing here is saved. To undo the latest change: tap Caps, then press `a`{normal}.
+- When a line is marked with ✗, you must edit it. When it matches the target it
+  flips to ✓. Lines already correct show ✓ from the start.
+- To quit at any time: type `:q!`{vim} `<Enter>`{normal}. To come back:
+  `:Tutor nuclear`{vim} `<Enter>`{normal}.
+
+Keys are written like `w`{normal} (a Normal-mode key) or `:w`{vim} (a command).
+A box like this is a sequence of keys to press, in order:
+~~~ normal
+    iSomething<Esc>
+~~~
+
+Now press `k`{normal} a few times to reach Lesson 1.
+
+# Lesson 1.1: THE NAVIGATION CROSS
+
+** Move the cursor with the inverted-T on your right hand. **
+
+              i              i = up
+              ↑
+        j ←   k   → l        j = left   k = down   l = right
+              ↓
+              k
+
+This is the same cross as your kanata NAV layer and your niri window keys — one
+shape everywhere. Two more on the same hand:
+
+- `u`{normal} = start of line, `o`{normal} = end of line
+- `p`{normal} = page up, `;`{normal} = page down
+
+ 1. Move around this paragraph with `i`{normal} `j`{normal} `k`{normal} `l`{normal} until it feels natural.
+ 2. Press `o`{normal} to jump to the end of this line, then `u`{normal} for the start.
+ 3. For long travel, HOLD Space and use i/j/k/l — kanata sends real arrows that
+    auto-repeat. Tapped keys are for short, precise hops.
+
+Then move down to Lesson 1.2.
+
+# Lesson 1.2: CHANGE — the one-key edit
+
+** Put the cursor on a word and press `w`{normal} to change it. **
+
+`w`{normal} (top-left, the Change cell) changes the WHOLE word under the cursor —
+no selecting first. It deletes the word and drops you into Insert mode. Type the
+new word, then tap Caps to finish.
+
+ 1. Move the cursor anywhere on the word "typoo" in the line below.
+ 2. Press `w`{normal}, type "typo", then tap Caps.
+
+This line has a typoo that you will fix with the change key.
+
+ 3. The line should now read "...has a typo that...". On to Lesson 1.3.
+
+# Lesson 1.3: INSERT and APPEND
+
+** `m`{normal} inserts before the cursor; `,`{normal} appends after it. **
+
+On the right hand, bottom row: `m`{normal} = insert (i), `,`{normal} = append (a).
+Both drop you into Insert mode; tap Caps to return to Normal.
+
+ 1. Move onto the first character after the gap, press `m`{normal}, type the
+    missing word and a space, then tap Caps:
+
+There is text missing this line.
+There is text missing from this line.
+
+ 2. Now put the cursor anywhere on the next line, press `,`{normal} (append) and
+    add the missing end, then tap Caps:
+
+This sentence is not yet
+This sentence is not yet complete.
+
+Move to Lesson 1.4.
+
+# Lesson 1.4: THE CLIPBOARD ROW — cut, copy, paste
+
+** Left home row: `s`{normal}=cut  `d`{normal}=copy  `f`{normal}=paste (`a`{normal}=undo sits beside them). **
+
+These are "smart": with NO selection they act on the whole LINE (like Ctrl-X /
+Ctrl-C in any editor). A count works too: `3`{normal}`s`{normal} cuts 3 lines.
+
+ 1. The line below is duplicated. Put the cursor on the FIRST copy and press
+    `s`{normal} to cut the whole line away:
+
+Delete this duplicated line with the cut key.
+Delete this duplicated line with the cut key.
+
+ 2. Copy a line and paste it: put the cursor on the line below, press `d`{normal}
+    (copy line), then `f`{normal} (paste it below):
+
+Copy me with d, then paste me with f.
+
+Move to Lesson 1.5.
+
+# Lesson 1.5: DUPLICATE, MOVE, and DELETE A CHARACTER
+
+** `x`{normal}=duplicate line · `Alt`+`e`{normal}/`Alt`+`d`{normal}=move line up/down · `X`{normal} (Shift)=delete a char. **
+
+ 1. Put the cursor on the line below and press `x`{normal} to duplicate it:
+
+Duplicate me into two identical lines.
+
+ 2. Practice moving lines: put the cursor on either line below, then press
+    `Alt`+`e`{normal} to move it up or `Alt`+`d`{normal} to move it down.
+
+Move me up or down with Alt+e and Alt+d.
+And watch this line trade places with me.
+
+ 3. Delete the extra character: cursor on the doubled letter, press `X`{normal}:
+
+This line has a typpo from a doubled letter.
+
+Move to Lesson 1.6.
+
+# Lesson 1.6: UNDO, REDO, and REPEAT
+
+** `a`{normal}=undo · `A`{normal} (Shift)=redo · `e`{normal}=repeat the last change (the dot). **
+
+ 1. Change any word on the line below with `w`{normal}, then press `a`{normal} to
+    undo — the line returns to exactly this text (its ✗ flips back to ✓):
+
+Change a word here, then press a to restore this exact line.
+
+ 2. `e`{normal} repeats your last edit. Change one word with `w`{normal}, move to
+    another word, and press `e`{normal} to do the same change again.
+
+On to Lesson 2.
+
+# Lesson 2.1: SELECT-FIRST and STRUCTURED SELECTION
+
+There is no operator-pending guesswork here. You SELECT, then act — and you can
+see the selection first.
+
+- `v`{normal} = EXPAND selection. Tap it on a word to select the word; tap again
+  to grow to the expression, the statement, the block, the function (treesitter).
+  `V`{normal} (Shift) shrinks back.
+- Hold `Shift` + a nav key (`I`{normal}`J`{normal}`K`{normal}`L`{normal}) extends a selection by that motion.
+- `b`{normal} selects the whole line.
+
+With a selection live, the action keys act on it: `s`{normal} cuts the selection,
+`d`{normal} copies it, `w`{normal} changes it.
+
+ 1. Put the cursor inside the word "selection" below, press `v`{normal} once to
+    select the word, press `v`{normal} again to grow it, then tap Caps to drop it.
+
+Practice growing a selection inside this sentence.
+
+# Lesson 2.2: WRAP by typing the bracket
+
+** With text selected, just TYPE a bracket or quote to wrap it. **
+
+ 1. Select the word "wrapped" below with `v`{normal}, then type a `(`{normal} —
+    the selection becomes (wrapped):
+
+Make the word wrapped sit inside parentheses.
+
+NOTE: `'`{normal} `"`{normal} `[`{normal} `{`{normal} `` ` ``{normal} all work the same way.
+
+# Lesson 2.3: SEARCH
+
+- `n`{normal} = search for the word under the cursor, `.`{normal} = jump to the
+  next match, `>`{normal} (Shift) = previous match.
+- `/`{normal} = type a pattern to search; `<Enter>`{normal} to go.
+
+ 1. Put the cursor on any "fox" below, press `n`{normal}, then `.`{normal}
+    `.`{normal} to hop between the matches (nothing to fix, just feel it):
+
+The fox, the fox, and the other fox walked into a bar.
+
+# Lesson 3.1: CODE — jump, peek, rename
+
+These need a real code file + LSP (they do nothing in this plain text), but learn
+the cells now:
+
+- `g`{normal} = go to definition · `G`{normal} (Shift) = find references
+- `t`{normal} = jump back (after a `g`{normal}) · `T`{normal} = jump forward
+- `y`{normal} = hover docs · `h`{normal} = Flash (type a label to leap anywhere on screen)
+- `R`{normal} (Shift, the bigger Replace) = rename the symbol project-wide
+- `z`{normal} = code action · `c`{normal} = toggle comment
+
+The motion pair to remember: `g`{normal} dives to a definition, `t`{normal} surfaces
+back — two adjacent left-index taps.
+
+# Lesson 3.2: THE LEADER — Space, then a MNEMONIC letter
+
+A TAP of Space is your leader. Hold Space instead and you get the kanata NAV layer
+(arrows), so tap-then-key is the rhythm. A menu (which-key) pops up to remind you.
+
+Unlike the modal grid (physical positions), the leader is MNEMONIC — it follows the
+literal Halmak letter, so the first letter matches the word. `f`{normal} for files,
+`g`{normal} for git, `b`{normal} for buffers — you type the letter you mean.
+
+- `<Space>`{normal} `f`{normal} = find files · `<Space>`{normal} `/`{normal} = grep · `<Space>`{normal} `b`{normal} = buffers · `<Space>`{normal} `e`{normal} = explorer
+- `<Space>`{normal} `s`{normal} = symbols · `<Space>`{normal} `d`{normal} = diagnostics · `<Space>`{normal} `h`{normal} = help · `<Space>`{normal} `u`{normal} = undo tree
+- `<Space>`{normal} `g`{normal} then `g`{normal}/`s`{normal}/`n`{normal}/`p`{normal} = lazygit / stage / next / prev hunk
+- `<Space>`{normal} `c`{normal} then `r`{normal}/`a`{normal}/`f`{normal} = rename / code-action / format
+- `<Space>`{normal} `a`{normal} then `a`{normal}/`s`{normal}/`y`{normal}/`n`{normal} = Claude toggle / send / accept-diff / deny-diff
+
+# Lesson 3.3: THE CTRL LAYER — buffers, panes, the CUA habits
+
+Ctrl is the "whole editor / app" altitude, and the desktop chords you already know:
+
+- `<C-s>`{normal} save · `<C-q>`{normal} quit · `<C-a>`{normal} select all
+- `<C-z>`{normal}/`<C-x>`{normal}/`<C-c>`{normal}/`<C-v>`{normal} = undo / cut / copy / paste
+- `<C-f>`{normal} find files · `<C-g>`{normal} grep · `<C-e>`{normal} file explorer
+- `<C-j>`{normal}/`<C-k>`{normal}/`<C-i>`{normal}... wait — panes are `<C-j>`{normal} left, `<C-k>`{normal} down, `<C-i>`{normal} up, `<C-l>`{normal} right
+- `<C-u>`{normal}/`<C-o>`{normal} = previous / next buffer · `<C-t>`{normal} = toggle Claude
+
+In a Claude or lazygit terminal, Tab now passes straight through (we freed it), and
+`<C-t>`{normal} toggles Claude back off.
+
+# Lesson 3.4: TWO MODS AT ONCE (kanata)
+
+To hold two modifiers without the slow home-row-mod stagger, on the NAV layer
+(hold Space) press the two mod keys TOGETHER:
+
+- the Shift + Ctrl keys together → `Ctrl`+`Shift` (e.g. word-by-word select with the arrows)
+- the Alt + Shift keys together → `Alt`+`Shift`
+
+Single mod + arrow (like `Shift`+arrow to select) is just the one home-row mod held.
+
+# Lesson 4: SPECIAL WINDOWS
+
+Pickers, the file tree, quickfix, help — they all obey the same shape now:
+
+- `<Enter>`{normal} confirms / jumps / opens.
+- the inverted-T `i`{normal}`j`{normal}`k`{normal}`l`{normal} navigates the list (or hold Space for arrows).
+- `q`{normal} closes the window (quickfix, help, man).
+- Inside a snacks picker, type to filter; `<Esc>`{normal} (Caps) closes it.
+
+# Conclusion
+
+You now know the spine of the keymap: the nav cross, the clipboard row, change /
+insert / append, select-first with Expand, search, the code + leader + Ctrl layers,
+and two-mods-at-once.
+
+The full grids, the reasoning, and the alternatives live in
+`~/projects/nuclear-option.nvim/DESIGN.md`. Press `<Space>`{normal} any time to let
+which-key remind you of a layer.
+
+Quit with `:q`{vim} `<Enter>`{normal}. Go build something.

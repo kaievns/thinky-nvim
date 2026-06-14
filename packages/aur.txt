@@ -1,0 +1,2 @@
+# fish LSP for the rice's fish configs (node-based; built via paru)
+fish-lsp
